@@ -1,9 +1,11 @@
 import type { Insight } from "@/types/insight";
  import { whyCoachingWebsitesGetTrafficButNoEnquiries }
   from "./why-coaching-websites-get-traffic-but-no-enquiries";
+import { seoServicesForCoachingInstitutes } from "./seoServicesforCoachingInstitutes";
 
 export const insights: readonly Insight[] = [
   whyCoachingWebsitesGetTrafficButNoEnquiries,
+  seoServicesForCoachingInstitutes,
 ];
 
 export function getPublishedInsights(): Insight[] {
