@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Clock, Users } from 'lucide-react';
+import { Clock, Users, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 import type { Course } from '@/lib/courses';
 
 export function CourseHero({ course }: { course: Course }) {
@@ -34,6 +35,14 @@ export function CourseHero({ course }: { course: Course }) {
         >
           {course.heroDescription}
         </motion.p>
+
+        {course.slug === 'mern-stack' && (
+          <div className="mt-8 flex justify-center">
+            <Link href="/academy/learn/mern-stack/javascript-arrays" className="group inline-flex items-center gap-2 rounded-full bg-noir px-6 py-3 text-sm font-semibold text-white transition hover:bg-noir/85">
+              Start learning free <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
+        )}
 
         <motion.div
           initial={{ opacity: 0, y: 16 }}

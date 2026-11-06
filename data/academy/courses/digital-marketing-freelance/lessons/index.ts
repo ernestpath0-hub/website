@@ -1,0 +1,36 @@
+import { curriculumLesson as lesson_dm_freelancing_foundations } from './positioning-portfolio/dm-freelancing-foundations';
+import { curriculumLesson as lesson_dm_marketing_fundamentals } from './positioning-portfolio/dm-marketing-fundamentals';
+import { curriculumLesson as lesson_dm_choose_niche } from './positioning-portfolio/dm-choose-niche';
+import { curriculumLesson as lesson_dm_services_offer } from './positioning-portfolio/dm-services-offer';
+import { curriculumLesson as lesson_dm_positioning_message } from './positioning-portfolio/dm-positioning-message';
+import { curriculumLesson as lesson_dm_personal_brand } from './positioning-portfolio/dm-personal-brand';
+import { curriculumLesson as lesson_dm_linkedin_profile } from './positioning-portfolio/dm-linkedin-profile';
+import { curriculumLesson as lesson_dm_portfolio_structure } from './positioning-portfolio/dm-portfolio-structure';
+import { curriculumLesson as lesson_dm_case_studies } from './positioning-portfolio/dm-case-studies';
+import { curriculumLesson as lesson_dm_proof_testimonials } from './positioning-portfolio/dm-proof-testimonials';
+import { curriculumLesson as lesson_dm_pricing_models } from './pricing-pitching/dm-pricing-models';
+import { curriculumLesson as lesson_dm_estimate_scope } from './pricing-pitching/dm-estimate-scope';
+import { curriculumLesson as lesson_dm_set_first_price } from './pricing-pitching/dm-set-first-price';
+import { curriculumLesson as lesson_dm_packages_addons } from './pricing-pitching/dm-packages-addons';
+import { curriculumLesson as lesson_dm_discovery_call } from './pricing-pitching/dm-discovery-call';
+import { curriculumLesson as lesson_dm_proposal_structure } from './pricing-pitching/dm-proposal-structure';
+import { curriculumLesson as lesson_dm_proposal_followup } from './pricing-pitching/dm-proposal-followup';
+import { curriculumLesson as lesson_dm_cold_outreach } from './pricing-pitching/dm-cold-outreach';
+import { curriculumLesson as lesson_dm_email_linkedin_outreach } from './pricing-pitching/dm-email-linkedin-outreach';
+import { curriculumLesson as lesson_dm_sales_conversion } from './pricing-pitching/dm-sales-conversion';
+import { curriculumLesson as lesson_dm_find_freelance_work } from './finding-keeping-clients/dm-find-freelance-work';
+import { curriculumLesson as lesson_dm_marketplace_profiles } from './finding-keeping-clients/dm-marketplace-profiles';
+import { curriculumLesson as lesson_dm_lead_research } from './finding-keeping-clients/dm-lead-research';
+import { curriculumLesson as lesson_dm_content_networking } from './finding-keeping-clients/dm-content-networking';
+import { curriculumLesson as lesson_dm_client_onboarding } from './finding-keeping-clients/dm-client-onboarding';
+import { curriculumLesson as lesson_dm_scope_revisions } from './finding-keeping-clients/dm-scope-revisions';
+import { curriculumLesson as lesson_dm_project_communication } from './finding-keeping-clients/dm-project-communication';
+import { curriculumLesson as lesson_dm_invoices_payments } from './finding-keeping-clients/dm-invoices-payments';
+import { curriculumLesson as lesson_dm_retention_referrals } from './finding-keeping-clients/dm-retention-referrals';
+import { curriculumLesson as lesson_dm_freelance_growth_capstone } from './finding-keeping-clients/dm-freelance-growth-capstone';
+
+export const positioning_portfolioLessons = [lesson_dm_freelancing_foundations, lesson_dm_marketing_fundamentals, lesson_dm_choose_niche, lesson_dm_services_offer, lesson_dm_positioning_message, lesson_dm_personal_brand, lesson_dm_linkedin_profile, lesson_dm_portfolio_structure, lesson_dm_case_studies, lesson_dm_proof_testimonials];
+export const pricing_pitchingLessons = [lesson_dm_pricing_models, lesson_dm_estimate_scope, lesson_dm_set_first_price, lesson_dm_packages_addons, lesson_dm_discovery_call, lesson_dm_proposal_structure, lesson_dm_proposal_followup, lesson_dm_cold_outreach, lesson_dm_email_linkedin_outreach, lesson_dm_sales_conversion];
+export const finding_keeping_clientsLessons = [lesson_dm_find_freelance_work, lesson_dm_marketplace_profiles, lesson_dm_lead_research, lesson_dm_content_networking, lesson_dm_client_onboarding, lesson_dm_scope_revisions, lesson_dm_project_communication, lesson_dm_invoices_payments, lesson_dm_retention_referrals, lesson_dm_freelance_growth_capstone];
+
+export const digital_marketing_freelanceLearningLessons = [];

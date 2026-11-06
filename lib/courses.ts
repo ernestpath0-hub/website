@@ -36,7 +36,7 @@ export const courses: Course[] = [
     title: 'MERN Stack',
     tagline: 'Learn MERN. Build real projects. Freelance-ready.',
     audience: ['Students', 'Unemployed graduates', 'Working professionals', 'Freelancers'],
-    durationLabel: '90 lessons · as little as 3 months',
+    durationLabel: '3 phases · as little as 3 months',
     heroDescription:
       'Frontend, backend, and full-stack — taught through real client-style projects, not toy apps.',
     phases: [
@@ -90,7 +90,7 @@ export const courses: Course[] = [
       },
     ],
     freeIncludes: [
-      'Full day-wise roadmap for all 90 lessons',
+      'Complete roadmap across all three learning phases',
       'Practice exercises for every lesson',
       'Public project briefs you can build on your own',
     ],
@@ -117,7 +117,7 @@ export const courses: Course[] = [
     title: '30-Day Digital Marketing for Freelancers',
     tagline: 'The exact marketing basics you need to freelance — not a full marketing degree.',
     audience: ['Freelancers', 'Working professionals', 'MERN Academy graduates'],
-    durationLabel: '30 lessons · as little as 1 month',
+    durationLabel: '30-day roadmap · as little as 1 month',
     heroDescription:
       'Portfolio positioning, pricing, pitching, and personal branding — built specifically for developers going freelance.',
     phases: [
