@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, X, ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
 import type { Course } from '@/lib/courses';
+import { getFirstTouch, trackEvent } from '@/lib/analytics';
 
 export function EnrollLiveSection({ course }: { course: Course }) {
   const [name, setName] = useState('');
@@ -24,8 +25,11 @@ export function EnrollLiveSection({ course }: { course: Course }) {
           phone,
           course: course.slug,
           source: `academy-enroll-${course.slug}`,
+          landingPage: getFirstTouch().landingPage,
+          referrer: getFirstTouch().referrer,
         }),
       });
+      trackEvent('academy_enrol_submit', { course: course.slug });
     } catch {
       // non-blocking — still confirm to the user even if the request fails
     } finally {

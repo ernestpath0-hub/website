@@ -6,12 +6,15 @@ import { ArrowRight } from 'lucide-react';
 
 interface Props {
   onSubmit: (data: { url: string; city: string; examFocus: string }) => void;
+  /** Pre-filled from ?city= / ?exam= when arriving from a city or exam page. */
+  initialCity?: string;
+  initialExam?: string;
 }
 
-export default function InputForm({ onSubmit }: Props) {
+export default function InputForm({ onSubmit, initialCity = '', initialExam = '' }: Props) {
   const [url, setUrl] = useState('');
-  const [city, setCity] = useState('');
-  const [examFocus, setExamFocus] = useState('');
+  const [city, setCity] = useState(initialCity);
+  const [examFocus, setExamFocus] = useState(initialExam);
 
   return (
     <motion.form

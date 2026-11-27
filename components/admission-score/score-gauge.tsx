@@ -1,11 +1,12 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 
 function getScoreMeta(score: number) {
-  if (score >= 80) return { label: 'Good', ring: '#C8FA00', badgeBg: 'bg-lime/20', badgeText: 'text-noir' };
-  if (score >= 50) return { label: 'Needs Work', ring: '#E8A33D', badgeBg: 'bg-amber-100', badgeText: 'text-amber-800' };
-  return { label: 'Critical', ring: '#E0524F', badgeBg: 'bg-red-100', badgeText: 'text-red-700' };
+  if (score >= 80) return { label: 'Strong', ring: '#C8FA00', badgeBg: 'bg-lime/20', badgeText: 'text-noir' };
+  if (score >= 60) return { label: 'Good base', ring: '#9BC400', badgeBg: 'bg-lime/15', badgeText: 'text-noir' };
+  if (score >= 40) return { label: 'Needs work', ring: '#E8A33D', badgeBg: 'bg-amber-100', badgeText: 'text-amber-800' };
+  return { label: 'Urgent', ring: '#E0524F', badgeBg: 'bg-red-100', badgeText: 'text-red-700' };
 }
 
 export default function ScoreGauge({ score }: { score: number }) {

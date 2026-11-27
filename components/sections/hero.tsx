@@ -54,31 +54,31 @@ export function Homepage() {
 
       <div className={`${shell} relative grid items-center gap-16 lg:grid-cols-[1.08fr_.92fr]`}>
         <div>
-          <motion.p
-            initial={reduced ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease }}
-            className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-white/60"
-          >
-            <span className="h-2 w-2 rounded-full bg-[#c9ff3d] shadow-[0_0_0_6px_rgba(201,255,61,.12)]" />
-            Coaching institute marketing & enrollment growth
-          </motion.p>
-
+          {/*
+            The H1 and intro are visible from the first paint (no opacity:0 start), so the
+            Largest Contentful Paint doesn't wait for JavaScript. They only slide in.
+            The keyword line sits inside the H1 so the heading says what the page is about.
+          */}
           <motion.h1
             id="home-title"
-            initial={reduced ? false : { opacity: 0, y: 32 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.85, delay: 0.08, ease }}
-            className="text-[clamp(4rem,8.3vw,8.8rem)] font-semibold leading-[.84] tracking-[-.078em]"
+            initial={reduced ? false : { y: 24 }}
+            animate={{ y: 0 }}
+            transition={{ duration: 0.85, ease }}
           >
-            Turn digital demand into
-            <br />
-            <span className="font-serif font-normal italic text-[#c9ff3d]">better admission enquiries.</span>
+            <span className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-white/60">
+              <span className="h-2 w-2 rounded-full bg-[#c9ff3d] shadow-[0_0_0_6px_rgba(201,255,61,.12)]" aria-hidden="true" />
+              Coaching institute marketing &amp; enrollment growth
+            </span>
+            <span className="block text-[clamp(4rem,8.3vw,8.8rem)] font-semibold leading-[.84] tracking-[-.078em]">
+              Turn digital demand into
+              <br />
+              <span className="font-serif font-normal italic text-[#c9ff3d]">better admission enquiries.</span>
+            </span>
           </motion.h1>
 
           <motion.p
-            initial={reduced ? false : { opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={reduced ? false : { y: 16 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.75, delay: 0.2, ease }}
             className="mt-9 max-w-2xl text-lg leading-8 text-white/62"
           >

@@ -1,4 +1,7 @@
-import { curriculumLesson as lesson_html_how_the_web_works } from './html/html-how-the-web-works';
+import {
+  curriculumLesson as lesson_html_how_the_web_works,
+  learningLesson as content_lesson_html_how_the_web_works,
+} from './html/html-how-the-web-works';
 import { curriculumLesson as lesson_html_document_structure } from './html/html-document-structure';
 import { curriculumLesson as lesson_html_elements_tags_attributes } from './html/html-elements-tags-attributes';
 import { curriculumLesson as lesson_html_headings_paragraphs_text } from './html/html-headings-paragraphs-text';
@@ -123,4 +126,9 @@ export const apisLessons = [lesson_api_http_fundamentals, lesson_api_rest_princi
 export const integrationLessons = [lesson_integration_project_architecture, lesson_integration_api_client, lesson_integration_auth_flow, lesson_integration_forms_validation, lesson_integration_loading_cache_state, lesson_integration_file_upload, lesson_integration_deployment_env];
 export const full_stack_projectLessons = [lesson_project_requirements_planning, lesson_project_ui_data_design, lesson_project_repo_setup, lesson_project_auth_users, lesson_project_core_features, lesson_project_integration, lesson_project_testing_debugging, lesson_project_deployment, lesson_project_documentation_demo];
 
-export const mern_stackLearningLessons = [content_lesson_javascript_arrays, content_lesson_javascript_map, content_lesson_javascript_filter];
+export const mern_stackLearningLessons = [
+  content_lesson_html_how_the_web_works,
+  content_lesson_javascript_arrays,
+  content_lesson_javascript_map,
+  content_lesson_javascript_filter,
+];

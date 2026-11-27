@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 
 const steps = [
-  'Checking page speed...',
-  'Checking on-page SEO...',
-  'Checking local SEO signals...',
-  'Checking schema & AI visibility...',
-  'Checking enquiry form friction...',
+  'Opening your homepage like a parent would...',
+  'Checking how easy it is to enquire, call or WhatsApp...',
+  'Looking for results, reviews, batches and fees...',
+  'Checking local signals: city, course, address, phone...',
+  'Checking Google basics, speed and AI readiness...',
 ];
 
 export default function ScanningState() {

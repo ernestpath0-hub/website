@@ -11,10 +11,10 @@ import {
 
 import { getPublishedInsights } from "@/data/insights";
 
-const SITE_URL = "https://ernestpath.com";
+const SITE_URL = "https://www.ernestpath.com";
 
 export const metadata: Metadata = {
-  title: "Insights for Coaching Institute Growth | ErnestPath",
+  title: { absolute: "Insights for Coaching Institute Growth | ErnestPath" },
 
   description:
     "Practical insights for coaching and training institutes on websites, SEO, Google Ads, Meta Ads, conversion, search visibility and enrollment growth.",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     description:
       "Practical analysis and decision guides for coaching institutes covering websites, SEO, paid advertising, conversion and enrollment growth.",
     url: "/insights",
-    siteName: "ErnestPath",
+    siteName: "ErnestPath", images: ["/opengraph-image"],
     type: "website",
   },
 
@@ -156,7 +156,7 @@ export default function InsightsPage() {
   };
 
   return (
-    <main className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
+    <div className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
       {/* Structured data */}
       <script
         type="application/ld+json"
@@ -591,6 +591,6 @@ export default function InsightsPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

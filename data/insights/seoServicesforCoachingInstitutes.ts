@@ -3,14 +3,16 @@ import type { Insight } from "@/types/insight";
 export const seoServicesForCoachingInstitutes: Insight = {
   slug: "seo-services-for-coaching-institutes",
 
+  // Re-angled to informational intent so it supports, rather than competes with, /services/seo
+  // for "seo services for coaching institutes" (both URLs were ranking for it in Search Console).
   title:
-    "SEO Services for Coaching Institutes: What to Improve, What to Measure and What to Expect",
+    "How to Choose SEO Services for a Coaching Institute: What to Improve, Measure and Expect",
 
   seoTitle:
-    "SEO Services for Coaching Institutes: A Practical Guide",
+    "How to Choose SEO Services for Your Coaching Institute",
 
   seoDescription:
-    "Learn what coaching institute SEO should include: local search, course pages, technical fixes, useful content and tracking qualified admission enquiries.",
+    "Evaluating SEO for your coaching institute? What good SEO work includes, what drives the cost, how to measure qualified enquiries and how to evaluate an agency.",
 
   excerpt:
     "A practical guide for institute owners evaluating SEO: how to connect course and location searches with useful pages, relevant enquiries and measurable admission outcomes.",
@@ -19,12 +21,14 @@ export const seoServicesForCoachingInstitutes: Insight = {
 
   publishedAt: "2026-10-07",
 
+  updatedAt: "2026-11-20",
+
   readTime: "18 min read",
 
   author: {
     name: "ErnestPath",
     type: "Organization",
-    url: "https://ernestpath.com",
+    url: "https://www.ernestpath.com",
   },
 
   featured: true,

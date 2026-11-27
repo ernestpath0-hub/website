@@ -17,13 +17,14 @@ import {
   Sparkles,
   Target,
 } from 'lucide-react';
+import { ProjectEnquirySection } from '@/components/contact/project-enquiry-section';
 
 /* =========================================================
    SEO METADATA
 ========================================================= */
 
 export const metadata: Metadata = {
-  title: 'SEO Services for Coaching Institutes | ErnestPath',
+  title: { absolute: 'SEO Services for Coaching Institutes | ErnestPath' },
 
   description:
     'SEO services for coaching and training institutes covering Google Maps, local SEO, technical SEO, keyword research, content SEO, backlinks, schema markup and AI visibility.',
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     description:
       'Improve your coaching institute’s visibility across Google Search, Google Maps and AI-generated answers—and turn searches into admission enquiries.',
     url: '/services/seo',
-    siteName: 'ErnestPath',
+    siteName: 'ErnestPath', images: ['/opengraph-image'],
     type: 'website',
   },
 
@@ -407,19 +408,19 @@ const relatedServices = [
 const serviceSchema = {
   '@context': 'https://schema.org',
   '@type': 'Service',
-  '@id': 'https://ernestpath.com/services/seo#service',
+  '@id': 'https://www.ernestpath.com/services/seo#service',
   name: 'SEO Services for Coaching Institutes',
   serviceType: 'Search engine optimisation for coaching institutes',
-  url: 'https://ernestpath.com/services/seo',
+  url: 'https://www.ernestpath.com/services/seo',
 
   description:
     'Local SEO, technical SEO, keyword research, content SEO, schema markup, Answer Engine Optimisation and authority building for coaching and training institutes.',
 
   provider: {
     '@type': 'Organization',
-    '@id': 'https://ernestpath.com/#organization',
+    '@id': 'https://www.ernestpath.com/#organization',
     name: 'ErnestPath',
-    url: 'https://ernestpath.com',
+    url: 'https://www.ernestpath.com',
   },
 
   areaServed: {
@@ -468,13 +469,13 @@ const breadcrumbSchema = {
       '@type': 'ListItem',
       position: 1,
       name: 'Home',
-      item: 'https://ernestpath.com',
+      item: 'https://www.ernestpath.com',
     },
     {
       '@type': 'ListItem',
       position: 2,
       name: 'SEO Services',
-      item: 'https://ernestpath.com/services/seo',
+      item: 'https://www.ernestpath.com/services/seo',
     },
   ],
 };
@@ -489,7 +490,7 @@ function safeJsonLd(data: object) {
 
 export default function SEOPage() {
   return (
-    <main
+    <div
       id="main-content"
       className="overflow-hidden bg-[#f3f0e8] text-[#10110f]"
     >
@@ -1234,6 +1235,8 @@ export default function SEOPage() {
           FINAL CTA
       ====================================================== */}
 
+      <ProjectEnquirySection service="seo" />
+
       <section
         aria-labelledby="seo-cta-title"
         className="mx-auto w-[calc(100%-2rem)] max-w-7xl border-t border-black/20 px-2 py-24 lg:px-8 lg:py-32"
@@ -1274,6 +1277,6 @@ export default function SEOPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

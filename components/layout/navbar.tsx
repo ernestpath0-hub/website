@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/services/ads', label: 'Ads' },
   { href: '/academy', label: 'Academy' },
   { href: '/insights', label: 'Insights' },
+  { href: '/contact', label: 'Contact' },
 ];
 
 export default function Navbar() {

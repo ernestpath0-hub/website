@@ -1,70 +1,89 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { TrendingDown, PartyPopper } from 'lucide-react';
-import type { AdmissionScoreResult } from '@/lib/admission-score/types';
+import { motion } from 'motion/react';
+import { CheckCircle2, Lock, PartyPopper, TrendingDown, Wrench } from 'lucide-react';
+import type { AdmissionScoreResult, Severity } from '@/lib/admission-score/types';
+import { SEVERITY_LABEL } from '@/lib/admission-score/types';
+import { prioritisedIssues, strengths } from '@/lib/admission-score/report';
 
-const CATEGORY_WEIGHTS: Record<string, number> = {
-  technical: 0.25,
-  onpage: 0.2,
-  local: 0.2,
-  aeo: 0.2,
-  conversion: 0.15,
+export const severityStyle: Record<Severity, string> = {
+  critical: 'bg-red-600 text-white',
+  high: 'bg-red-100 text-red-700',
+  medium: 'bg-amber-100 text-amber-800',
+  low: 'bg-noir/8 text-muted',
 };
 
-export default function TopIssues({ result }: { result: AdmissionScoreResult }) {
-  const failedChecks = result.categories
-    .flatMap((cat) =>
-      cat.checks
-        .filter((c) => !c.passed)
-        .map((c) => ({ ...c, categoryLabel: cat.label, weight: CATEGORY_WEIGHTS[cat.key] ?? 0 }))
-    )
-    // noindex is a special case — if present, it should always lead regardless of category weight
-    .sort((a, b) => {
-      if (a.id === 'noindex-check') return -1;
-      if (b.id === 'noindex-check') return 1;
-      return b.weight - a.weight;
-    })
-    .slice(0, 4);
+export function Strengths({ result }: { result: AdmissionScoreResult }) {
+  const wins = strengths(result).slice(0, 5);
+  if (wins.length === 0) return null;
+  return (
+    <div className="mx-auto mt-10 max-w-xl rounded-2xl border border-lime/50 bg-lime/10 p-5">
+      <p className="text-sm font-semibold text-noir">What&apos;s already working</p>
+      <ul className="mt-3 space-y-2">
+        {wins.map((w) => (
+          <li key={w.id} className="flex gap-2 text-sm text-noir/80">
+            <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-[#5f7a00]" />
+            <span>
+              <span className="font-medium text-noir">{w.label}.</span> {w.detail}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
-  if (failedChecks.length === 0) {
+export default function TopIssues({ result, unlocked }: { result: AdmissionScoreResult; unlocked: boolean }) {
+  const issues = prioritisedIssues(result).slice(0, 5);
+
+  if (issues.length === 0) {
     return (
       <div className="mx-auto mt-10 flex max-w-xl items-center gap-3 rounded-2xl border border-lime/40 bg-lime/10 p-6 text-sm text-noir">
-        <PartyPopper size={18} className="flex-shrink-0" />
-        No major issues found — your site is in good shape across every category we check.
+        <PartyPopper size={18} className="shrink-0" />
+        No issues found on your homepage. Next step: make sure each course and branch has its own strong page.
       </div>
     );
   }
 
   return (
-    <div className="mx-auto mt-10 max-w-xl">
-      <p className="mb-1 text-sm font-medium text-noir">
-        Your {failedChecks.length} biggest opportunities, ranked by how much they&apos;re costing you:
-      </p>
-      <p className="mb-4 text-xs text-muted">Highest-impact issues first — fix these before anything else.</p>
+    <div className="mx-auto mt-8 max-w-xl">
+      <p className="text-sm font-semibold text-noir">Fix these first</p>
+      <p className="mb-4 mt-1 text-xs text-muted">Ordered by how much each one is likely costing you enquiries.</p>
 
       <div className="space-y-3">
-        {failedChecks.map((check, i) => (
+        {issues.map((check, i) => (
           <motion.div
             key={check.id}
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.08 }}
-            className="rounded-xl border border-noir/8 bg-white/60 p-4"
+            transition={{ delay: i * 0.06 }}
+            className="rounded-xl border border-noir/8 bg-white p-4"
           >
-            <p className="text-sm font-medium text-noir">
-              <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-red-50 text-[11px] font-semibold text-red-500">
-                {i + 1}
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-noir text-[11px] font-semibold text-white">{i + 1}</span>
+              <span className="text-sm font-semibold text-noir">{check.label}</span>
+              <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${severityStyle[check.severity]}`}>
+                {SEVERITY_LABEL[check.severity]}
               </span>
-              {check.label}
-            </p>
-            <p className="mt-1.5 pl-7 text-xs text-muted">{check.detail}</p>
+            </div>
+            <p className="mt-2 pl-7 text-sm text-muted">{check.detail}</p>
             {check.impact && (
-              <div className="mt-2 flex items-start gap-1.5 pl-7">
-                <TrendingDown size={13} className="mt-0.5 flex-shrink-0 text-red-500" />
-                <p className="text-xs font-medium text-red-600">{check.impact}</p>
-              </div>
+              <p className="mt-2 flex gap-1.5 pl-7 text-xs font-medium text-red-700">
+                <TrendingDown size={13} className="mt-0.5 shrink-0" />
+                {check.impact}
+              </p>
             )}
+            {/* The first fix is free so the report is useful even without unlocking. */}
+            {check.diyFix && (i === 0 || unlocked) ? (
+              <p className="mt-2 flex gap-1.5 rounded-lg bg-noir/[0.03] p-2.5 pl-7 text-xs text-noir/80">
+                <Wrench size={13} className="mt-0.5 shrink-0" />
+                <span><span className="font-semibold">How to fix: </span>{check.diyFix}</span>
+              </p>
+            ) : check.diyFix ? (
+              <p className="mt-2 flex items-center gap-1.5 pl-7 text-xs text-muted">
+                <Lock size={11} /> Fix unlocked with the full report below
+              </p>
+            ) : null}
           </motion.div>
         ))}
       </div>

@@ -7,13 +7,14 @@ import {
   Search, SlidersHorizontal, Target,
   Users, Video, Workflow, X,
 } from "lucide-react";
+import { ProjectEnquirySection } from '@/components/contact/project-enquiry-section';
 
 export const metadata: Metadata = {
   title: "Google & Meta Ads for Coaching Institutes",
   description: "Admission-focused Google Ads, Meta Ads, YouTube, remarketing, landing pages, conversion tracking and lead-quality optimisation for coaching institutes.",
   keywords: ["Google Ads for coaching institutes", "Meta Ads for coaching institutes", "education PPC agency", "admission lead generation", "Facebook ads for training institutes", "coaching institute digital marketing"],
   alternates: { canonical: "/services/ads" },
-  openGraph: { title: "Google & Meta Ads for Coaching Institutes | ErnestPath", description: "Turn paid media into qualified counselling opportunities and measurable admissions—not a dashboard full of clicks.", url: "/services/ads", siteName: "ErnestPath", type: "website" },
+  openGraph: { title: "Google & Meta Ads for Coaching Institutes | ErnestPath", description: "Turn paid media into qualified counselling opportunities and measurable admissions—not a dashboard full of clicks.", url: "/services/ads", siteName: "ErnestPath", images: ["/opengraph-image"], type: "website" },
   twitter: { card: "summary_large_image", title: "Google & Meta Ads for Coaching Institutes | ErnestPath", description: "Campaign strategy, creative, landing pages, tracking and admissions-funnel optimisation for education brands." },
   robots: { index: true, follow: true },
 };
@@ -139,16 +140,16 @@ const faqs = [
   ["How do you handle student and parent data?", "We design forms to collect information relevant to the stated enquiry, restrict access according to the agreed tools and avoid placing sensitive details unnecessarily inside advertising platforms. Consent language, retention, CRM permissions and vendor settings must reflect the institute's actual legal and operational requirements. ErnestPath provides implementation support within scope but is not a substitute for legal advice. The institute remains responsible for its notices, lawful basis, internal use and response to data-subject requests."],
 ];
 
-const serviceSchema = { "@context": "https://schema.org", "@type": "Service", "@id": "https://ernestpath.com/services/ads#service", name: "Google and Meta Ads for Coaching Institutes", serviceType: "Admission-focused paid media management", url: "https://ernestpath.com/services/ads", description: "Google Search Ads, Meta Ads, YouTube, remarketing, landing pages, creative strategy, conversion tracking, CRM integration and lead-quality optimisation for coaching institutes.", provider: { "@type": "Organization", "@id": "https://ernestpath.com/#organization", name: "ErnestPath", url: "https://ernestpath.com" }, areaServed: { "@type": "Country", name: "India" }, audience: { "@type": "BusinessAudience", audienceType: "Coaching institutes, training institutes and education businesses" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Advertising services for coaching institutes", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.direct } })) } };
+const serviceSchema = { "@context": "https://schema.org", "@type": "Service", "@id": "https://www.ernestpath.com/services/ads#service", name: "Google and Meta Ads for Coaching Institutes", serviceType: "Admission-focused paid media management", url: "https://www.ernestpath.com/services/ads", description: "Google Search Ads, Meta Ads, YouTube, remarketing, landing pages, creative strategy, conversion tracking, CRM integration and lead-quality optimisation for coaching institutes.", provider: { "@type": "Organization", "@id": "https://www.ernestpath.com/#organization", name: "ErnestPath", url: "https://www.ernestpath.com" }, areaServed: { "@type": "Country", name: "India" }, audience: { "@type": "BusinessAudience", audienceType: "Coaching institutes, training institutes and education businesses" }, hasOfferCatalog: { "@type": "OfferCatalog", name: "Advertising services for coaching institutes", itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: s.title, description: s.direct } })) } };
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q,a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://ernestpath.com" }, { "@type": "ListItem", position: 2, name: "Advertising", item: "https://ernestpath.com/services/ads" }] };
+const breadcrumbSchema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://www.ernestpath.com" }, { "@type": "ListItem", position: 2, name: "Advertising", item: "https://www.ernestpath.com/services/ads" }] };
 function safeJson(data: object) { return JSON.stringify(data).replace(/</g, "\\u003c"); }
 const shell = "mx-auto w-[calc(100%-2rem)] max-w-7xl px-2 lg:px-8";
 const label = "text-xs font-bold uppercase tracking-[0.2em] text-black/45";
 const heading = "text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]";
 
 export default function AdsPage() {
-  return <main id="main-content" className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
+  return <div id="main-content" className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson(serviceSchema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson(faqSchema)}} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:safeJson(breadcrumbSchema)}} />
@@ -189,6 +190,8 @@ export default function AdsPage() {
 
     <section id="faq" className="py-24 lg:py-32"><div className={`${shell} grid gap-12 lg:grid-cols-[.6fr_1.4fr]`}><div><p className={label}>Frequently asked questions</p><h2 className="mt-6 text-5xl font-semibold tracking-[-.055em]">Clear answers before you commit.</h2><p className="mt-6 leading-7 text-black/55">These answers address common commercial, operational and technical questions. Your proposal remains the final definition of scope.</p></div><div className="border-t border-black/15">{faqs.map(([q,a])=><details key={q} className="group border-b border-black/15"><summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-semibold"><span>{q}</span><span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-black/15 transition-transform group-open:rotate-45">+</span></summary><p className="max-w-3xl pb-7 pr-10 leading-7 text-black/60">{a}</p></details>)}</div></div></section>
 
+    <ProjectEnquirySection service="ads" />
+
     <section className="px-4 pb-4"><div className="mx-auto max-w-7xl bg-[#c9ff3d] px-6 py-16 lg:px-14 lg:py-20"><div className="grid items-end gap-10 lg:grid-cols-[1fr_auto]"><div><p className={label}>Start with the current funnel</p><h2 className="mt-5 max-w-4xl text-[clamp(3rem,6vw,6rem)] font-semibold leading-[.92] tracking-[-.065em]">Find where your next admission is being lost.</h2><p className="mt-7 max-w-2xl text-lg leading-8 text-black/65">Use the free Admission Score to review the digital path, or explore the SEO and website systems that support paid growth before and after the click.</p></div><div className="flex flex-col gap-3"><Link href="/tools/admission-score" className="group inline-flex min-h-14 items-center justify-between gap-6 bg-[#10110f] px-6 font-semibold text-white">Get your free score <ArrowRight size={18} className="group-hover:translate-x-1"/></Link><Link href="/services/seo" className="inline-flex min-h-12 items-center justify-between gap-6 border border-black/30 px-6 font-semibold">Explore institute SEO <ArrowRight size={17}/></Link></div></div></div></section>
-  </main>;
+  </div>;
 }

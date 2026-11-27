@@ -1,89 +1,91 @@
+import type { CheerioAPI } from 'cheerio';
 import type { CategoryResult, CheckResult } from './types';
+import { scoreFromChecks } from './scoring';
 
 const PSI_ENDPOINT = 'https://www.googleapis.com/pagespeedonline/v5/runPagespeed';
 
-export function scoreFromChecks(checks: { passed: boolean }[]): number {
-  if (checks.length === 0) return 0;
-  const passed = checks.filter((c) => c.passed).length;
-  return Math.round((passed / checks.length) * 100);
-}
-
+/**
+ * Technical checks. HTTPS and mobile viewport are read from the real response/HTML,
+ * so they work without an API key. Speed and Lighthouse SEO need GOOGLE_PAGESPEED_API_KEY.
+ */
 export async function analyzeTechnicalSEO(
-  url: string
+  finalUrl: string,
+  $: CheerioAPI,
 ): Promise<{ category: CategoryResult; warning?: string }> {
   const apiKey = process.env.GOOGLE_PAGESPEED_API_KEY;
   const checks: CheckResult[] = [];
   let warning: string | undefined;
 
+  const https = finalUrl.startsWith('https://');
   checks.push({
     id: 'https',
-    label: 'Site uses HTTPS',
-    passed: url.startsWith('https://'),
-    detail: url.startsWith('https://')
-      ? 'Your site is served securely over HTTPS.'
-      : 'Your site is not using HTTPS.',
-    impact: 'Visitors and Google both flag insecure sites — you lose trust before anyone even reads your homepage.',
-    diyFix: 'Enable a free SSL certificate through your hosting provider (most offer one-click HTTPS).',
-    ernestPathFix: 'We set up and enforce HTTPS as part of every website build.',
+    label: 'Site is secure (HTTPS)',
+    severity: 'high',
+    passed: https,
+    detail: https ? 'Your site loads securely over HTTPS.' : 'Your site does not load over HTTPS.',
+    impact: 'Chrome marks the site "Not secure" — parents lose trust before they read a word, and Google prefers secure sites.',
+    diyFix: 'Turn on the free SSL certificate in your hosting panel and redirect http:// to https://.',
+    ernestPathFix: 'We set up and enforce HTTPS on every site we build or maintain.',
+  });
+
+  const viewport = $('meta[name="viewport"]').attr('content') ?? '';
+  const mobileReady = /width\s*=\s*device-width/i.test(viewport);
+  checks.push({
+    id: 'mobile-friendly',
+    label: 'Set up for mobile phones',
+    severity: 'high',
+    passed: mobileReady,
+    detail: mobileReady
+      ? 'The page tells phones to display it at mobile width.'
+      : 'No mobile viewport setting found — phones may show a shrunken desktop page.',
+    impact: 'Most students and parents search on their phones. A page they have to pinch and zoom loses them in seconds.',
+    diyFix: 'Add <meta name="viewport" content="width=device-width, initial-scale=1"> and test the site on a real phone.',
+    ernestPathFix: 'Every ErnestPath site is designed mobile-first.',
   });
 
   if (!apiKey) {
-    warning = 'PageSpeed API key not configured — performance checks skipped.';
-    return {
-      category: { key: 'technical', label: 'Technical SEO', score: scoreFromChecks(checks), checks },
-      warning,
-    };
-  }
+    warning = 'Page speed was not measured in this scan.';
+  } else {
+    try {
+      const res = await fetch(
+        `${PSI_ENDPOINT}?url=${encodeURIComponent(finalUrl)}&key=${apiKey}&strategy=mobile&category=performance&category=seo`,
+        { signal: AbortSignal.timeout(25000) },
+      );
+      if (!res.ok) throw new Error(`PageSpeed API returned ${res.status}`);
+      const data = await res.json();
+      const lh = data?.lighthouseResult;
 
-  try {
-    const res = await fetch(
-      `${PSI_ENDPOINT}?url=${encodeURIComponent(url)}&key=${apiKey}&strategy=mobile&category=performance&category=seo`,
-      { signal: AbortSignal.timeout(15000) }
-    );
-    if (!res.ok) throw new Error(`PageSpeed API returned ${res.status}`);
-    const data = await res.json();
+      const perfScore = Math.round((lh?.categories?.performance?.score ?? 0) * 100);
+      const lcp = lh?.audits?.['largest-contentful-paint']?.displayValue as string | undefined;
+      checks.push({
+        id: 'performance',
+        label: 'Loads fast on mobile',
+        severity: 'high',
+        passed: perfScore >= 60,
+        detail: `Mobile speed score ${perfScore}/100${lcp ? ` — main content appears in ${lcp}` : ''}.`,
+        impact: "Every extra second of loading sends visitors back to Google — usually to a competing institute's listing.",
+        diyFix: 'Compress large images (WebP), remove unused plugins/scripts and enable caching on your host.',
+        ernestPathFix: 'We build on fast modern frameworks with a performance budget for every page.',
+      });
 
-    const perfScore = Math.round((data?.lighthouseResult?.categories?.performance?.score ?? 0) * 100);
-    checks.push({
-      id: 'performance',
-      label: 'Page speed (mobile)',
-      passed: perfScore >= 70,
-      detail: `Mobile performance score: ${perfScore}/100.`,
-      impact: "Every extra second of load time sends visitors back to Google, straight to a competing institute's listing.",
-      diyFix: 'Compress images and remove unused JavaScript/CSS to improve load time.',
-      ernestPathFix: 'We rebuild sites on fast, modern frameworks with performance budgets built in.',
-    });
-
-    const seoScore = Math.round((data?.lighthouseResult?.categories?.seo?.score ?? 0) * 100);
-    checks.push({
-      id: 'lighthouse-seo',
-      label: 'Basic SEO health (Lighthouse)',
-      passed: seoScore >= 80,
-      detail: `Lighthouse SEO score: ${seoScore}/100.`,
-      impact: "Google's own quality signal is low here, making it harder to outrank nearby institutes for the same searches.",
-      diyFix: 'Run this page through Google Lighthouse in Chrome DevTools to see the exact flagged issues.',
-      ernestPathFix: 'We resolve every Lighthouse SEO flag as a standard part of the build.',
-    });
-
-    const viewport = data?.lighthouseResult?.audits?.viewport?.score;
-    checks.push({
-      id: 'mobile-friendly',
-      label: 'Mobile-friendly viewport',
-      passed: viewport === 1,
-      detail:
-        viewport === 1
-          ? 'Your site is configured for mobile devices.'
-          : 'Missing or misconfigured mobile viewport.',
-      impact: 'Most parents search on their phone — a broken mobile experience loses them before they see a single course.',
-      diyFix: 'Add a responsive viewport meta tag and test on a real phone.',
-      ernestPathFix: 'Every ErnestPath site is mobile-first by default.',
-    });
-  } catch {
-    warning = 'Could not complete performance scan — the site may be slow to respond or unreachable.';
+      const seoScore = Math.round((lh?.categories?.seo?.score ?? 0) * 100);
+      checks.push({
+        id: 'lighthouse-seo',
+        label: "Passes Google's basic SEO audit",
+        severity: 'medium',
+        passed: seoScore >= 85,
+        detail: `Google Lighthouse SEO score ${seoScore}/100.`,
+        impact: "Google's own checklist flags problems that make it harder to rank for course and location searches.",
+        diyFix: 'Open the page in Chrome → DevTools → Lighthouse → SEO to see each flagged item.',
+        ernestPathFix: 'We resolve every Lighthouse SEO flag as part of the build.',
+      });
+    } catch {
+      warning = 'Page speed could not be measured — the site may be slow to respond.';
+    }
   }
 
   return {
-    category: { key: 'technical', label: 'Technical SEO', score: scoreFromChecks(checks), checks },
+    category: { key: 'technical', label: 'Speed & technical', score: scoreFromChecks(checks), checks },
     warning,
   };
 }

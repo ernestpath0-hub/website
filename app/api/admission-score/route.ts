@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { runAdmissionScore } from '@/lib/admission-score/analyze';
+import { ScanError, runAdmissionScore } from '@/lib/admission-score/analyze';
 
 // Basic in-memory rate limiter — resets on server restart and doesn't share
 // state across multiple serverless instances. Fine for early launch; replace
@@ -61,6 +61,9 @@ export async function POST(request: Request) {
     const result = await runAdmissionScore(url.trim(), city ?? '', examFocus ?? '');
     return NextResponse.json(result);
   } catch (err) {
+    if (err instanceof ScanError) {
+      return NextResponse.json({ error: err.message }, { status: 422 });
+    }
     console.error('Admission score error:', err);
     return NextResponse.json(
       { error: 'Something went wrong while scanning the site. Please try again.' },

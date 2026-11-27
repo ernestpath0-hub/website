@@ -25,6 +25,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
+import { ProjectEnquirySection } from '@/components/contact/project-enquiry-section';
 
 export const metadata: Metadata = {
   title: "Website Development for Coaching Institutes",
@@ -44,7 +45,7 @@ export const metadata: Metadata = {
     description:
       "Build an admission-focused institute website that turns search traffic and advertising clicks into measurable enquiries.",
     url: "/services/website-development",
-    siteName: "ErnestPath",
+    siteName: "ErnestPath", images: ["/opengraph-image"],
     type: "website",
   },
   twitter: {
@@ -260,17 +261,17 @@ const comparison = [
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
-  "@id": "https://ernestpath.com/services/website-development#service",
+  "@id": "https://www.ernestpath.com/services/website-development#service",
   name: "Website Development for Coaching Institutes",
   serviceType: "Admission-focused website design and development",
-  url: "https://ernestpath.com/services/website-development",
+  url: "https://www.ernestpath.com/services/website-development",
   description:
     "Custom website strategy, UX design, development, course pages, location pages, CRM integration, analytics, technical SEO and AEO foundations for coaching and training institutes.",
   provider: {
     "@type": "Organization",
-    "@id": "https://ernestpath.com/#organization",
+    "@id": "https://www.ernestpath.com/#organization",
     name: "ErnestPath",
-    url: "https://ernestpath.com",
+    url: "https://www.ernestpath.com",
   },
   areaServed: { "@type": "Country", name: "India" },
   audience: {
@@ -305,8 +306,8 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://ernestpath.com" },
-    { "@type": "ListItem", position: 2, name: "Website Development", item: "https://ernestpath.com/services/website-development" },
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.ernestpath.com" },
+    { "@type": "ListItem", position: 2, name: "Website Development", item: "https://www.ernestpath.com/services/website-development" },
   ],
 };
 
@@ -320,7 +321,7 @@ const shell = "mx-auto w-[calc(100%-2rem)] max-w-7xl px-2 lg:px-8";
 
 export default function WebsiteDevelopmentPage() {
   return (
-    <main id="main-content" className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
+    <div id="main-content" className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(serviceSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(breadcrumbSchema) }} />
@@ -616,6 +617,8 @@ export default function WebsiteDevelopmentPage() {
         </div>
       </section>
 
+      <ProjectEnquirySection service="website" />
+
       <section aria-labelledby="final-cta-title" className={`${shell} border-t border-black/20 py-24 lg:py-32`}>
         <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-black/50"><Sparkles aria-hidden="true" size={16}/>Start with evidence</p>
         <div className="grid items-end gap-14 lg:grid-cols-[1.3fr_0.7fr]">
@@ -626,6 +629,6 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

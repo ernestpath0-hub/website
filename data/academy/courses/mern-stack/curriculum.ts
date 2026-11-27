@@ -1,15 +1,17 @@
 import type { CourseCurriculum } from '@/types/academy';
-import { htmlLessons } from './lessons';
-import { cssLessons } from './lessons';
-import { javascriptLessons } from './lessons';
-import { git_githubLessons } from './lessons';
-import { reactLessons } from './lessons';
-import { nodejsLessons } from './lessons';
-import { expressLessons } from './lessons';
-import { mongodbLessons } from './lessons';
-import { apisLessons } from './lessons';
-import { integrationLessons } from './lessons';
-import { full_stack_projectLessons } from './lessons';
+import {
+  htmlLessons,
+  cssLessons,
+  javascriptLessons,
+  git_githubLessons,
+  reactLessons,
+  nodejsLessons,
+  expressLessons,
+  mongodbLessons,
+  apisLessons,
+  integrationLessons,
+  full_stack_projectLessons,
+} from './lessons';
 
 export const mernStackCurriculum: CourseCurriculum = {
   courseSlug: "mern-stack",

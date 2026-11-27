@@ -69,25 +69,25 @@ export function FinalCTA() {
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
               </Link>
-              <a
-                href="mailto:ernestpath0@gmail.com?subject=ErnestPath%20institute%20growth%20enquiry"
+              <Link
+                href="/contact"
                 className="group inline-flex min-h-16 items-center justify-between gap-8 border border-black/28 px-7 font-semibold transition-colors hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
               >
                 <span className="flex items-center gap-3">
                   <Mail aria-hidden="true" size={19} />
-                  Email Ernestpath
+                  Start a project
                 </span>
                 <ArrowUpRight
                   aria-hidden="true"
                   size={18}
                   className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                 />
-              </a>
+              </Link>
             </div>
 
             <address className="mt-5 text-sm not-italic text-black/55">
               Prefer email? Write to{" "}
-              <a className="font-semibold underline underline-offset-4" href="mailto:hello@ernestpath.com">
+              <a className="font-semibold underline underline-offset-4" href="mailto:ernestpath0@gmail.com">
                 ernestpath0@gmail.com
               </a>
               .

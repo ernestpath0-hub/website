@@ -16,7 +16,7 @@ import {
     getRelatedInsights,
 } from "@/data/insights";
 
-const SITE_URL = "https://ernestpath.com";
+const SITE_URL = "https://www.ernestpath.com";
 
 type InsightPageProps = {
     params: Promise<{
@@ -109,7 +109,7 @@ export async function generateMetadata({
                         },
                     ],
                 }
-                : {}),
+                : { images: ["/opengraph-image"] }),
         },
 
         twitter: {
@@ -263,7 +263,7 @@ export default async function InsightPage({
             : null;
 
     return (
-        <main className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
+        <div className="overflow-hidden bg-[#f3f0e8] text-[#10110f]">
             {/* Structured data */}
             <script
                 type="application/ld+json"
@@ -874,6 +874,6 @@ export default async function InsightPage({
                     </div>
                 </div>
             </section>
-        </main>
+        </div>
     );
 }

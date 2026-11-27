@@ -24,7 +24,7 @@ export const whyCoachingWebsitesGetTrafficButNoEnquiries: Insight = {
   author: {
     name: "ErnestPath",
     type: "Organization",
-    url: "https://ernestpath.com",
+    url: "https://www.ernestpath.com",
   },
 
   featured: true,
