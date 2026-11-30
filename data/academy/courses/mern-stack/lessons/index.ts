@@ -2,7 +2,10 @@ import {
   curriculumLesson as lesson_html_how_the_web_works,
   learningLesson as content_lesson_html_how_the_web_works,
 } from './html/html-how-the-web-works';
-import { curriculumLesson as lesson_html_document_structure } from './html/html-document-structure';
+import {
+  curriculumLesson as lesson_html_document_structure,
+  learningLesson as content_lesson_html_document_structure,
+} from './html/html-document-structure';
 import { curriculumLesson as lesson_html_elements_tags_attributes } from './html/html-elements-tags-attributes';
 import { curriculumLesson as lesson_html_headings_paragraphs_text } from './html/html-headings-paragraphs-text';
 import { curriculumLesson as lesson_html_links_images_media } from './html/html-links-images-media';
@@ -128,6 +131,7 @@ export const full_stack_projectLessons = [lesson_project_requirements_planning, 
 
 export const mern_stackLearningLessons = [
   content_lesson_html_how_the_web_works,
+  content_lesson_html_document_structure,
   content_lesson_javascript_arrays,
   content_lesson_javascript_map,
   content_lesson_javascript_filter,
