@@ -73,7 +73,7 @@ export function DiagnosticCTA() {
             </p>
             <h2
               id="diagnostic-title"
-              className="mt-6 text-[clamp(3rem,6.4vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.068em]"
+              className="mt-6 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Turn your website into a diagnosis.
             </h2>

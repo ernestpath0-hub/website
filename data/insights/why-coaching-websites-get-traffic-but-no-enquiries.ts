@@ -1,4 +1,5 @@
 import type { Insight } from "@/types/insight";
+import { ARTICLE_AUTHOR } from "@/lib/site";
 
 export const whyCoachingWebsitesGetTrafficButNoEnquiries: Insight = {
   slug: "why-coaching-websites-get-traffic-but-no-enquiries",
@@ -10,7 +11,7 @@ export const whyCoachingWebsitesGetTrafficButNoEnquiries: Insight = {
     "Why Coaching Institute Websites Get Traffic but No Enquiries",
 
   seoDescription:
-    "Why does a coaching institute website get traffic but few qualified enquiries? Learn how course pages, search intent, trust, mobile UX, forms, tracking and follow-up affect admission conversion.",
+    "Why does your coaching website get traffic but few enquiries? How course pages, search intent, trust, mobile UX, forms and follow-up decide admissions.",
 
   excerpt:
     "Traffic can increase while admission enquiries remain weak. The real issue is often what happens between the first visit and the admissions conversation: course clarity, trust, page relevance, enquiry context and follow-up.",
@@ -21,11 +22,7 @@ export const whyCoachingWebsitesGetTrafficButNoEnquiries: Insight = {
 
   readTime: "16 min read",
 
-  author: {
-    name: "ErnestPath",
-    type: "Organization",
-    url: "https://www.ernestpath.com",
-  },
+  author: ARTICLE_AUTHOR,
 
   featured: true,
 

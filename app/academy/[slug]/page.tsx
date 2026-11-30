@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!course) return {};
 
   return pageMetadata({
-    title: `${course.title} Course — Free Roadmap + Live Classes`,
+    title: course.title.length > 22 ? `${course.title} Course` : `${course.title} Course — Free Roadmap + Live Classes`,
     description: `${course.tagline} ${course.heroDescription} ${course.durationLabel}.`.slice(0, 158),
     path: `/academy/${course.slug}`,
   });

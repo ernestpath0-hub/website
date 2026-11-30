@@ -15,6 +15,7 @@ import {
     getPublishedInsights,
     getRelatedInsights,
 } from "@/data/insights";
+import { FOUNDER, ORG_ID } from "@/lib/site";
 
 const SITE_URL = "https://www.ernestpath.com";
 
@@ -36,6 +37,8 @@ function formatDate(date: string) {
         timeZone: "UTC",
     }).format(new Date(`${date}T00:00:00Z`));
 }
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
     return getPublishedInsights().map((insight) => ({
@@ -63,7 +66,8 @@ export async function generateMetadata({
     const canonical = `/insights/${insight.slug}`;
 
     return {
-        title: insight.seoTitle,
+        // Long titles skip the "| ErnestPath" suffix so Google shows them in full.
+        title: insight.seoTitle.length > 47 ? { absolute: insight.seoTitle } : insight.seoTitle,
 
         description: insight.seoDescription,
 
@@ -186,6 +190,7 @@ export default async function InsightPage({
         author: {
             "@type": insight.author.type,
             name: insight.author.name,
+            ...(insight.author.type === "Person" ? { jobTitle: FOUNDER.jobTitle, worksFor: { "@id": ORG_ID } } : {}),
 
             ...(insight.author.url
                 ? {
@@ -383,7 +388,7 @@ export default async function InsightPage({
 
                             {/* Title */}
                             <div>
-                                <h1 className="max-w-6xl text-[clamp(3.5rem,6.8vw,7.2rem)] font-semibold leading-[0.89] tracking-[-0.072em]">
+                                <h1 className="max-w-6xl text-[clamp(2.2rem,3.8vw,3.6rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
                                     {insight.title}
                                 </h1>
 
@@ -541,7 +546,7 @@ export default async function InsightPage({
                                 {/* H2 */}
                                 <h2
                                     id={`${section.id}-title`}
-                                    className="mt-4 text-[clamp(2.5rem,4vw,4.6rem)] font-semibold leading-[0.96] tracking-[-0.058em]"
+                                    className="mt-4 text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
                                 >
                                     {section.title}
                                 </h2>
@@ -649,7 +654,7 @@ export default async function InsightPage({
 
                                     <h2
                                         id="related-questions-title"
-                                        className="mt-5 max-w-3xl text-[clamp(2.7rem,4vw,4.8rem)] font-semibold leading-[0.96] tracking-[-0.058em]"
+                                        className="mt-5 max-w-3xl text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
                                     >
                                         Questions institute owners may ask next
                                     </h2>
@@ -785,7 +790,7 @@ export default async function InsightPage({
 
                                 <h2
                                     id="related-insights-title"
-                                    className="mt-5 text-[clamp(2.8rem,4vw,4.8rem)] font-semibold leading-[0.96] tracking-[-0.055em]"
+                                    className="mt-5 text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
                                 >
                                     Related insights
                                 </h2>
@@ -853,7 +858,7 @@ export default async function InsightPage({
                             Apply the insight
                         </p>
 
-                        <h2 className="mt-5 max-w-5xl text-[clamp(2.8rem,4.8vw,5.4rem)] font-semibold leading-[0.94] tracking-[-0.06em]">
+                        <h2 className="mt-5 max-w-5xl text-[clamp(1.75rem,2.8vw,2.5rem)] font-semibold leading-[1.06] tracking-[-0.035em]">
                             Find where your own admission journey needs attention.
                         </h2>
                     </div>

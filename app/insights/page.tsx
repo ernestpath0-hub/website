@@ -226,12 +226,14 @@ export default function InsightsPage() {
 
             {/* Right */}
             <div>
-              <h1 className="max-w-6xl text-[clamp(4rem,8vw,8.7rem)] font-semibold leading-[0.86] tracking-[-0.078em]">
-                Better questions.
-                <br />
-
-                <span className="text-[#c9ff3d]">
-                  Better growth decisions.
+              <h1>
+                <span className="mb-6 block text-sm font-semibold uppercase tracking-[0.18em] text-white/55">
+                  Marketing insights for coaching institutes{" "}
+                </span>
+                <span className="block max-w-6xl text-[clamp(2.5rem,5.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+                  Better questions.{" "}
+                  <br />
+                  <span className="text-[#c9ff3d]">Better growth decisions.</span>
                 </span>
               </h1>
 
@@ -409,7 +411,7 @@ export default function InsightsPage() {
               <div className="flex flex-col p-7 sm:p-10 lg:p-14">
                 <h2
                   id="featured-insight-title"
-                  className="max-w-5xl text-[clamp(2.8rem,4.8vw,5.5rem)] font-semibold leading-[0.93] tracking-[-0.06em]"
+                  className="max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
                 >
                   {featuredInsight.title}
                 </h2>
@@ -465,7 +467,7 @@ export default function InsightsPage() {
 
                 <h2
                   id="all-insights-title"
-                  className="mt-6 max-w-md text-[clamp(2.8rem,4.5vw,4.8rem)] font-semibold leading-[0.96] tracking-[-0.055em]"
+                  className="mt-6 max-w-md text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
                 >
                   Explore the thinking behind better enrollment systems.
                 </h2>
@@ -570,7 +572,7 @@ export default function InsightsPage() {
               Apply the thinking
             </p>
 
-            <h2 className="mt-6 max-w-5xl text-[clamp(3rem,5vw,5.8rem)] font-semibold leading-[0.92] tracking-[-0.06em]">
+            <h2 className="mt-6 max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">
               See what may be limiting your own admission journey.
             </h2>
           </div>

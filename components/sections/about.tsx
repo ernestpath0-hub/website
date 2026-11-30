@@ -178,7 +178,7 @@ export function AboutBrand() {
               </p>
               <h2
                 id="about-ernestpath-title"
-                className="mt-7 text-[clamp(3rem,6.4vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.068em]"
+                className="mt-7 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
               >
                 Why does ErnestPath specialise in coaching institutes?
               </h2>

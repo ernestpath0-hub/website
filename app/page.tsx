@@ -8,6 +8,9 @@ import { DiagnosticCTA } from "@/components/sections/diagnostic-cta";
 import { AboutBrand } from "@/components/sections/about";
 import {HomeFAQ} from "@/components/sections/faq";
 import { FinalCTA } from "@/components/sections/final-cta";
+import { homeFaqs } from "@/lib/home-faqs";
+import { MarketsSection } from "@/components/sections/markets-section";
+import { RelatedInsights } from "@/components/sections/related-insights";
 
 export const metadata: Metadata = {
   title: "Coaching Institute Marketing & Enrollment Growth | ErnestPath",
@@ -45,6 +48,15 @@ export const metadata: Metadata = {
 const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ernestpath.com/#faq",
+      mainEntity: homeFaqs.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
     {
       "@type": "WebSite",
       "@id": "https://www.ernestpath.com/#website",
@@ -116,6 +128,8 @@ export default function Home() {
       <Methodology />
       <DiagnosticCTA />
       <AboutBrand />
+      <MarketsSection service="home" />
+      <RelatedInsights title="Guides for coaching institute owners" />
       <HomeFAQ/>
       <FinalCTA />
     </div>

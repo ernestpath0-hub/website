@@ -43,7 +43,7 @@ export function FinalCTA() {
             </p>
             <h2
               id="final-cta-title"
-              className="mt-6 max-w-5xl text-[clamp(3.4rem,7vw,7.4rem)] font-semibold leading-[0.87] tracking-[-0.075em]"
+              className="mt-6 max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Find the leak before adding more traffic.
             </h2>

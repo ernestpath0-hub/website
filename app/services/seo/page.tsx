@@ -18,6 +18,8 @@ import {
   Target,
 } from 'lucide-react';
 import { ProjectEnquirySection } from '@/components/contact/project-enquiry-section';
+import { MarketsSection } from "@/components/sections/markets-section";
+import { RelatedInsights } from "@/components/sections/related-insights";
 
 /* =========================================================
    SEO METADATA
@@ -27,7 +29,7 @@ export const metadata: Metadata = {
   title: { absolute: 'SEO Services for Coaching Institutes | ErnestPath' },
 
   description:
-    'SEO services for coaching and training institutes covering Google Maps, local SEO, technical SEO, keyword research, content SEO, backlinks, schema markup and AI visibility.',
+    'SEO for coaching institutes in Hyderabad, Chennai and across India: local SEO, Google Maps, course pages, technical SEO and AI visibility for admissions.',
 
   keywords: [
     'SEO for coaching institutes',
@@ -551,23 +553,16 @@ export default function SEOPage() {
       >
         <div className="mx-auto grid min-h-[700px] w-[calc(100%-2rem)] max-w-7xl items-center gap-16 px-2 py-20 lg:grid-cols-[1.15fr_0.85fr] lg:px-8 lg:py-28">
           <div>
-            <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/65">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#c9ff3d]"
-              />
-              SEO for coaching institutes
-            </p>
-
-            <h1
-              id="seo-hero-title"
-              className="max-w-5xl text-[clamp(3.8rem,8vw,7.7rem)] font-semibold leading-[0.88] tracking-[-0.075em]"
-            >
-              Be found before
-              <br />
-
-              <span className="font-serif font-normal italic text-[#c9ff3d]">
-                admissions begin.
+            {/* Keyword line lives inside the H1 so the heading says what the page is about. */}
+            <h1 id="seo-hero-title">
+              <span className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/65">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#c9ff3d]" />
+                SEO services for coaching institutes{" "}
+              </span>
+              <span className="block max-w-5xl text-[clamp(2.5rem,5.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+                Be found before{" "}
+                <br />
+                <span className="font-serif font-normal italic text-[#c9ff3d]">admissions begin.</span>
               </span>
             </h1>
 
@@ -718,7 +713,7 @@ export default function SEOPage() {
 
             <h2
               id="visibility-problem-title"
-              className="text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+              className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Your institute may be excellent.
               <br />
@@ -791,7 +786,7 @@ export default function SEOPage() {
 
           <h2
             id="seo-services-title"
-            className="text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+            className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             SEO based on how parents and students actually search.
           </h2>
@@ -913,7 +908,7 @@ export default function SEOPage() {
 
             <h2
               id="local-search-title"
-              className="text-[clamp(3rem,5vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.06em]"
+              className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Visibility for the searches closest to a decision.
             </h2>
@@ -981,7 +976,7 @@ export default function SEOPage() {
 
           <h2
             id="aeo-title"
-            className="text-[clamp(3rem,5.5vw,5.8rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+            className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             Visible to people.
             <br />
@@ -1026,7 +1021,7 @@ export default function SEOPage() {
 
         <h2
           id="seo-process-title"
-          className="max-w-5xl text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+          className="max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
         >
           A clear path from audit to compounding growth.
         </h2>
@@ -1069,7 +1064,7 @@ export default function SEOPage() {
 
             <h2
               id="measurement-title"
-              className="text-[clamp(3rem,5.5vw,5.7rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+              className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Rankings are evidence.
               <br />
@@ -1115,7 +1110,7 @@ export default function SEOPage() {
 
         <h2
           id="related-services-title"
-          className="max-w-5xl text-[clamp(3rem,5.5vw,5.7rem)] font-semibold leading-[0.95] tracking-[-0.065em]"
+          className="max-w-5xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
         >
           SEO works better when the next step is built to convert.
         </h2>
@@ -1185,7 +1180,7 @@ export default function SEOPage() {
 
           <h2
             id="faq-title"
-            className="text-[clamp(3rem,5vw,5.2rem)] font-semibold leading-[0.95] tracking-[-0.06em]"
+            className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             Before you invest in SEO.
           </h2>
@@ -1235,6 +1230,8 @@ export default function SEOPage() {
           FINAL CTA
       ====================================================== */}
 
+      <MarketsSection service="seo" />
+      <RelatedInsights prefer={["seo-services-for-coaching-institutes", "why-coaching-websites-get-traffic-but-no-enquiries"]} />
       <ProjectEnquirySection service="seo" />
 
       <section
@@ -1249,7 +1246,7 @@ export default function SEOPage() {
         <div className="grid items-end gap-14 lg:grid-cols-[1.3fr_0.7fr]">
           <h2
             id="seo-cta-title"
-            className="text-[clamp(3.5rem,7vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.075em]"
+            className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
           >
             Find what is costing you{' '}
 

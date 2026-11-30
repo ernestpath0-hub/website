@@ -114,7 +114,7 @@ export function ServicesOverview() {
           >
             <h2
               id="services-title"
-              className="text-[clamp(3rem,6.4vw,6.8rem)] font-semibold leading-[0.91] tracking-[-0.068em]"
+              className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Choose by constraint—not by trend.
             </h2>

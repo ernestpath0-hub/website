@@ -51,7 +51,7 @@ export function HomeFAQ() {
 
             <h2
               id="faq-title"
-              className="mt-6 max-w-xl text-[clamp(3rem,5.5vw,5.8rem)] font-semibold leading-[0.92] tracking-[-0.065em]"
+              className="mt-6 max-w-xl text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]"
             >
               Clear answers before you choose a service.
             </h2>

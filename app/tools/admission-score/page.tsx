@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { AdmissionScoreTool } from '@/components/admission-score/admission-score-tool';
+import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { ORG_ID, SITE_URL, pageMetadata, safeJson } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Free Admission Score for Coaching Institute Websites',
+  title: 'Free Admission Score: Coaching Website Audit',
   description:
-    "Scan your coaching institute's website in under a minute: speed, SEO, local visibility, AI search readiness and enquiry-form friction scored, with your top fixes. Free.",
+    "Free website audit for coaching institutes: see what's working, what's costing you enquiries and how to fix it — SEO, local visibility and enquiry journey.",
   path: '/tools/admission-score',
 });
 
@@ -80,13 +81,6 @@ const schema = {
         acceptedAnswer: { '@type': 'Answer', text: f.a },
       })),
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-        { '@type': 'ListItem', position: 2, name: 'Admission Score', item: `${SITE_URL}/tools/admission-score` },
-      ],
-    },
   ],
 };
 
@@ -97,6 +91,7 @@ export default function AdmissionScorePage() {
 
       <section className="px-6 pb-20 pt-40">
         <div className="mx-auto max-w-2xl text-center">
+          <Breadcrumbs items={[{ name: 'Admission Score', href: '/tools/admission-score' }]} className="mb-8 flex justify-center" />
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-noir/10 bg-noir/[0.03] px-4 py-1.5 text-sm text-muted">
             Free Admission Score for coaching institutes
           </p>

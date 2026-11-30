@@ -78,7 +78,7 @@ export function TrustStrip() {
                   </div>
 
                   <dd className="mt-8">
-                    <span className="block text-[clamp(2.7rem,4vw,4.8rem)] font-semibold leading-none tracking-[-0.065em]">
+                    <span className="block text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-none tracking-[-0.035em] leading-[1.06]">
                       {signal.value}
                     </span>
                     <span className="mt-5 block max-w-sm text-sm leading-6 text-black/58">

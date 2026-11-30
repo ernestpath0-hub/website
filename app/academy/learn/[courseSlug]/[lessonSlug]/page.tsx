@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!lesson) return {};
   const course = getCourseBySlug(courseSlug);
   return pageMetadata({
-    title: `${lesson.title} — Interactive ${course?.title ?? ''} Lesson`.replace('  ', ' '),
+    title: `${lesson.title} — ${course?.title ?? 'Academy'} Lesson`,
     description: `${lesson.objective} Learn by doing: worked example, live code playground and a recall challenge.`.slice(0, 158),
     path: `/academy/learn/${courseSlug}/${lessonSlug}`,
     type: 'article',

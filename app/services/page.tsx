@@ -1,19 +1,40 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/site";
+import { ORG_ID, SITE_URL, pageMetadata, safeJson } from "@/lib/site";
+import { Breadcrumbs } from "@/components/layout/breadcrumbs";
 import { ServicesOverview } from "@/components/sections/services-overview";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Services — Website, SEO & Ads for Coaching Institutes",
+  title: "Marketing Services for Coaching Institutes",
   description:
-    "Website development, SEO & AI visibility, and Google & Meta Ads — three specialist services for coaching and training institutes, connected through one enrollment growth strategy.",
+    "Website development, SEO and Google & Meta Ads for coaching institutes in Hyderabad, Chennai and across India — planned as one admissions system.",
   path: "/services",
 });
 
 export default function ServicesPage() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJson({
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "ErnestPath services for coaching institutes",
+            itemListElement: [
+              ["Website Development for Coaching Institutes", "/services/website-development"],
+              ["SEO Services for Coaching Institutes", "/services/seo"],
+              ["Google & Meta Ads for Coaching Institutes", "/services/ads"],
+            ].map(([name, path], i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              item: { "@type": "Service", name, url: `${SITE_URL}${path}`, provider: { "@id": ORG_ID } },
+            })),
+          }),
+        }}
+      />
       <section className="px-6 pb-12 pt-40">
         <div className="mx-auto max-w-4xl">
+          <Breadcrumbs items={[{ name: "Services", href: "/services" }]} className="mb-8" />
           <h1 className="font-serif text-4xl text-noir sm:text-5xl">
             Marketing services for coaching institutes
           </h1>

@@ -67,10 +67,10 @@ export function Homepage() {
           >
             <span className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[.2em] text-white/60">
               <span className="h-2 w-2 rounded-full bg-[#c9ff3d] shadow-[0_0_0_6px_rgba(201,255,61,.12)]" aria-hidden="true" />
-              Coaching institute marketing &amp; enrollment growth
+              Coaching institute marketing &amp; enrollment growth{" "}
             </span>
-            <span className="block text-[clamp(4rem,8.3vw,8.8rem)] font-semibold leading-[.84] tracking-[-.078em]">
-              Turn digital demand into
+            <span className="block text-[clamp(2.75rem,5.6vw,5rem)] font-semibold leading-[1] tracking-[-0.05em]">
+              Turn digital demand into{" "}
               <br />
               <span className="font-serif font-normal italic text-[#c9ff3d]">better admission enquiries.</span>
             </span>

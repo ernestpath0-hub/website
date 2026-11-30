@@ -1,11 +1,13 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 
 export function HubHero() {
   return (
     <section className="pb-16 pt-40">
       <div className="mx-auto max-w-3xl px-6 text-center">
+        <Breadcrumbs items={[{ name: 'Academy', href: '/academy' }]} className="mb-8 flex justify-center" />
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -14,12 +16,16 @@ export function HubHero() {
           ErnestPath Academy
         </motion.p>
         <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
           transition={{ delay: 0.1 }}
-          className="font-serif text-4xl leading-tight text-noir sm:text-5xl"
         >
-          Learn free. Go live when you&apos;re ready.
+          <span className="mb-3 block text-sm font-semibold uppercase tracking-[0.16em] text-muted">
+            Free MERN stack &amp; freelance digital marketing courses{" "}
+          </span>
+          <span className="block font-serif text-4xl leading-tight text-noir sm:text-5xl">
+            Learn free. Go live when you&apos;re ready.
+          </span>
         </motion.h1>
         <motion.p
           initial={{ opacity: 0, y: 16 }}

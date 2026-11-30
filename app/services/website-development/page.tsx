@@ -26,11 +26,13 @@ import {
   X,
 } from "lucide-react";
 import { ProjectEnquirySection } from '@/components/contact/project-enquiry-section';
+import { MarketsSection } from "@/components/sections/markets-section";
+import { RelatedInsights } from "@/components/sections/related-insights";
 
 export const metadata: Metadata = {
   title: "Website Development for Coaching Institutes",
   description:
-    "Admission-focused website development for coaching and training institutes. Custom design, course pages, local SEO, AEO, CRM integration, analytics, speed and conversion tracking.",
+    "Admission-focused websites for coaching institutes: course and branch pages, fast mobile design, local SEO, enquiry forms and tracking counsellors can act on.",
   keywords: [
     "website development for coaching institutes",
     "coaching institute website design",
@@ -316,7 +318,7 @@ function safeJson(data: object) {
 }
 
 const sectionLabel = "text-xs font-bold uppercase tracking-[0.2em] text-black/45";
-const largeHeading = "text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]";
+const largeHeading = "text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]";
 const shell = "mx-auto w-[calc(100%-2rem)] max-w-7xl px-2 lg:px-8";
 
 export default function WebsiteDevelopmentPage() {
@@ -337,13 +339,15 @@ export default function WebsiteDevelopmentPage() {
       <section aria-labelledby="website-hero-title" className="bg-[#10110f] text-[#f3f0e8]">
         <div className={`${shell} grid min-h-[720px] items-center gap-16 py-20 lg:grid-cols-[1.12fr_0.88fr] lg:py-28`}>
           <div>
-            <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/65">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#c9ff3d]" />
-              Websites for coaching institutes
-            </p>
-            <h1 id="website-hero-title" className="max-w-5xl text-[clamp(3.7rem,7.6vw,7.7rem)] font-semibold leading-[0.88] tracking-[-0.075em]">
-              Built to fill batches.<br />
-              <span className="font-serif font-normal italic text-[#c9ff3d]">Not simply screens.</span>
+            <h1 id="website-hero-title">
+              <span className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/65">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#c9ff3d]" />
+                Website development for coaching institutes{" "}
+              </span>
+              <span className="block max-w-5xl text-[clamp(2.5rem,5.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
+                Built to fill batches.{" "}<br />
+                <span className="font-serif font-normal italic text-[#c9ff3d]">Not simply screens.</span>
+              </span>
             </h1>
             <p className="mt-9 max-w-2xl text-lg leading-8 text-white/65">
               ErnestPath builds admission-focused websites that help students find the right course, help parents evaluate your institute and help counsellors receive better-qualified, trackable enquiries. Strategy, design, development, search foundations and lead flow work as one system.
@@ -423,7 +427,7 @@ export default function WebsiteDevelopmentPage() {
         <div className={`${shell} py-24 lg:py-32`}>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Why institute websites fail</p>
           <div className="mt-6 grid gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-24">
-            <h2 id="failure-title" className="text-[clamp(3rem,6vw,6rem)] font-semibold leading-[0.95] tracking-[-0.065em]">A website can look finished and still leave the admission journey broken.</h2>
+            <h2 id="failure-title" className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">A website can look finished and still leave the admission journey broken.</h2>
             <p className="self-end text-lg leading-8 text-white/60">The most expensive problems are not always visual. They appear when a student cannot find the right course, a parent cannot verify a claim or a counsellor receives an enquiry with no context.</p>
           </div>
           <div className="mt-16 border-t border-white/15">
@@ -527,7 +531,7 @@ export default function WebsiteDevelopmentPage() {
         <div className={`${shell} grid gap-14 py-24 lg:grid-cols-[0.8fr_1.2fr] lg:py-32`}>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Trust architecture</p>
-            <h2 id="trust-title" className="mt-6 text-[clamp(3rem,5.5vw,5.7rem)] font-semibold leading-[0.95] tracking-[-0.065em]">Proof must carry more weight than promises.</h2>
+            <h2 id="trust-title" className="mt-6 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">Proof must carry more weight than promises.</h2>
             <p className="mt-7 text-lg leading-8 text-white/55">We decide which form of evidence belongs beside each important claim. A result belongs near an outcome claim; faculty experience belongs near teaching credibility; student work belongs near practical learning.</p>
           </div>
           <div>
@@ -592,7 +596,7 @@ export default function WebsiteDevelopmentPage() {
         <div className={`${shell} grid gap-14 py-24 lg:grid-cols-2 lg:py-32`}>
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/40">Common deliverables</p>
-            <h2 id="scope-title" className="mt-6 text-[clamp(3rem,5vw,5.3rem)] font-semibold leading-[0.95] tracking-[-0.06em]">Clarity before the project begins.</h2>
+            <h2 id="scope-title" className="mt-6 text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">Clarity before the project begins.</h2>
             <p className="mt-7 text-lg leading-8 text-white/55">Every proposal identifies the actual scope. Depending on the project, deliverables may include strategy, sitemap, responsive custom design, reusable components, course and location templates, enquiry journeys, search foundations, structured data, analytics, integrations, deployment and handover guidance.</p>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">{["Audience and competitor review","Sitemap and conversion architecture","Responsive custom interface","Course and branch systems","Forms and confirmation states","Metadata and schema foundations","Analytics and event tracking","Launch and handover support"].map(item=><div key={item} className="flex items-center gap-3 border border-white/15 p-4 text-sm text-white/65"><Check aria-hidden="true" size={16} className="text-[#c9ff3d]"/>{item}</div>)}</div>
           </div>
@@ -617,12 +621,14 @@ export default function WebsiteDevelopmentPage() {
         </div>
       </section>
 
+      <MarketsSection service="website" />
+      <RelatedInsights prefer={["why-coaching-websites-get-traffic-but-no-enquiries", "seo-services-for-coaching-institutes"]} />
       <ProjectEnquirySection service="website" />
 
       <section aria-labelledby="final-cta-title" className={`${shell} border-t border-black/20 py-24 lg:py-32`}>
         <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-black/50"><Sparkles aria-hidden="true" size={16}/>Start with evidence</p>
         <div className="grid items-end gap-14 lg:grid-cols-[1.3fr_0.7fr]">
-          <h2 id="final-cta-title" className="text-[clamp(3.5rem,7vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.075em]">Your next website should do more than <span className="font-serif font-normal italic">introduce you.</span></h2>
+          <h2 id="final-cta-title" className="text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-[1.06] tracking-[-0.035em]">Your next website should do more than <span className="font-serif font-normal italic">introduce you.</span></h2>
           <div>
             <p className="text-lg leading-8 text-black/60">It should help the right student discover you, understand the right course, trust your claims and take the next measurable step.</p>
             <Link href="/tools/admission-score" className="group mt-8 flex min-h-16 items-center justify-between gap-6 bg-[#10110f] px-6 font-semibold text-[#f3f0e8] transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#10110f]">Check your admission score <ArrowRight aria-hidden="true" size={20} className="transition-transform group-hover:translate-x-1"/></Link>

@@ -70,3 +70,18 @@ export const SERVICES = [
 ] as const;
 
 export type ServiceId = (typeof SERVICES)[number]['id'];
+
+/**
+ * Author shown on insights (and in their Article schema).
+ * Fill in your real name, title and LinkedIn to turn every article into a named-expert article (E-E-A-T).
+ * While `name` is empty, articles stay attributed to ErnestPath the organisation.
+ */
+export const FOUNDER = {
+  name: '',
+  jobTitle: 'Founder, ErnestPath',
+  linkedin: '',
+};
+
+export const ARTICLE_AUTHOR = FOUNDER.name
+  ? { name: FOUNDER.name, type: 'Person' as const, url: FOUNDER.linkedin || `${SITE_URL}/contact` }
+  : { name: SITE_NAME, type: 'Organization' as const, url: SITE_URL };

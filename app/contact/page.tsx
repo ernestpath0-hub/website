@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowUpRight, Ban, ClipboardList, FileText, Mail, PhoneCall, ScanSearch } from 'lucide-react';
 import { ProjectEnquiryForm } from '@/components/contact/project-enquiry-form';
+import { Breadcrumbs } from '@/components/layout/breadcrumbs';
 import { CONTACT_EMAIL, ORG_ID, RESPONSE_PROMISE, REVIEW_CALL, SITE_URL, pageMetadata, safeJson } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
@@ -43,8 +44,9 @@ export default function ContactPage() {
       <section className="px-4 pb-24 pt-36 sm:px-6 lg:pt-44">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-20">
           <div>
+            <Breadcrumbs items={[{ name: 'Contact', href: '/contact' }]} className="mb-6" />
             <p className="text-xs font-bold uppercase tracking-[.2em] text-muted">Contact · Websites · SEO · Ads</p>
-            <h1 className="mt-5 text-[clamp(2.8rem,5.5vw,4.6rem)] font-semibold leading-[.95] tracking-[-.05em] text-noir">
+            <h1 className="mt-5 text-[clamp(2.4rem,4.4vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-noir">
               Tell us about your institute.
               <span className="block font-serif font-normal italic text-noir/70">We&apos;ll show you where admissions are leaking.</span>
             </h1>

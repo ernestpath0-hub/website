@@ -77,7 +77,7 @@ export function Footer() {
             <Link
               href="/"
               aria-label="ErnestPath home"
-              className="inline-flex items-baseline text-[clamp(2.3rem,5vw,4.8rem)] font-semibold leading-none tracking-[-0.075em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9ff3d]"
+              className="inline-flex items-baseline text-[clamp(2rem,3.6vw,3.25rem)] font-semibold leading-none tracking-[-0.035em] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9ff3d] leading-[1.06]"
             >
               ernest
               <span className="text-[#c9ff3d]">path</span>
@@ -288,7 +288,7 @@ export function Footer() {
             duration: 0.9,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="select-none border-t border-white/10 pt-7 text-center text-[clamp(4.2rem,14.6vw,14rem)] font-semibold leading-[0.72] tracking-[-0.09em] text-white/[0.055]"
+          className="select-none border-t border-white/10 pt-7 text-center text-[clamp(3rem,11vw,9rem)] font-semibold leading-[0.72] tracking-[-0.09em] text-white/[0.055]"
         >
           ERNESTPATH
         </motion.p>

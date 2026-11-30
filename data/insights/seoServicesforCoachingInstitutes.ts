@@ -1,4 +1,5 @@
 import type { Insight } from "@/types/insight";
+import { ARTICLE_AUTHOR } from "@/lib/site";
 
 export const seoServicesForCoachingInstitutes: Insight = {
   slug: "seo-services-for-coaching-institutes",
@@ -25,11 +26,7 @@ export const seoServicesForCoachingInstitutes: Insight = {
 
   readTime: "18 min read",
 
-  author: {
-    name: "ErnestPath",
-    type: "Organization",
-    url: "https://www.ernestpath.com",
-  },
+  author: ARTICLE_AUTHOR,
 
   featured: true,
   status: "published",
